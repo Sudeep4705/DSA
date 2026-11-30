@@ -111,20 +111,40 @@
 // let res = longestCommonPrefix(["bat","bag","bank","band"])
 // console.log(res);
 
-function removeElement(nums, val){
-let i=0,j=0
-while(i<nums.length){
-    if(nums[i]!==val){
-        let temp = nums[i]
-        nums[i]=nums[j]
-        nums[j]=temp
-        j++
+// function removeElement(nums, val){
+// let i=0,j=0
+// while(i<nums.length){
+//     if(nums[i]!==val){
+//         let temp = nums[i]
+//         nums[i]=nums[j]
+//         nums[j]=temp
+//         j++
+//     }
+//     i++
+// }
+// return j
+// }
+
+// let res = removeElement([3,2,2,3],3)
+// console.log(res);
+
+
+function majorityElement(nums){
+let ans = nums[0]
+let count =1
+for(let i=1;i<nums.length;i++){
+    if(count==0){
+        ans = nums[i]
+        count=1
+    }else if(nums[i]===ans){
+        count++
+    }else{
+        count--
     }
-    i++
 }
-return j
+return ans 
 }
 
-let res = removeElement([3,2,2,3],3)
+let res = majorityElement([5,5,1,1,1,5,5])
 console.log(res);
 
