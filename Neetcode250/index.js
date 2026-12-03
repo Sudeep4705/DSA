@@ -149,17 +149,33 @@
 // console.log(res);
 
 
-function groupAnagrams(strs){
-let map = new Map()
-for(char of strs){
-    const sorted = char.split("").sort().join("")
-    if(!map.has(sorted)){
-        map.set(sorted,[])
-    }
-    map.get(sorted).push(char)
-}
-   return  Array.from(map.values())
+// function groupAnagrams(strs){
+// let map = new Map()
+// for(char of strs){
+//     const sorted = char.split("").sort().join("")
+//     if(!map.has(sorted)){
+//         map.set(sorted,[])
+//     }
+//     map.get(sorted).push(char)
+// }
+//    return  Array.from(map.values())
 
+// }
+// let res = groupAnagrams(["act","pots","tops","cat","stop","hat"])
+// console.log(res);
+
+
+function   reverseString(s){
+i=0;j=s.length-1
+while(i<j){
+    let temp = s[i]
+    s[i] = s[j]
+    s[j]=temp
+    i++
+    j--
 }
-let res = groupAnagrams(["act","pots","tops","cat","stop","hat"])
+return s
+}
+
+let res = reverseString(["n","e","e","t"])
 console.log(res);
