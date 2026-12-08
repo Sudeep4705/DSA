@@ -165,17 +165,57 @@
 // console.log(res);
 
 
-function   reverseString(s){
-i=0;j=s.length-1
-while(i<j){
-    let temp = s[i]
-    s[i] = s[j]
-    s[j]=temp
-    i++
-    j--
+// function   reverseString(s){
+// i=0;j=s.length-1
+// while(i<j){
+//     let temp = s[i]
+//     s[i] = s[j]
+//     s[j]=temp
+//     i++
+//     j--
+// }
+// return s
+// }
+
+// let res = reverseString(["n","e","e","t"])
+// console.log(res);
+
+// function sortColors(nums){
+// let i=0,k=0,j=nums.length-1
+
+// while(k<=j){
+//     if(nums[k]===0){
+//         let temp = nums[k]
+//         nums[k] = nums[i]
+//         nums[i]=temp
+//         i++
+//         k++
+//     }
+//     else if(nums[k]==2){
+//         let temp = nums[k]
+//         nums[k]= nums[j]
+//         nums[j]=temp
+//         j--
+//     }else{
+//         k++
+//     }
+// }
+
+// return nums
+// }
+// let res = sortColors([1,0,1,2])
+// console.log(res);
+
+function removeDuplicates(nums){
+let k=0
+for(let i=0;i<nums.length;i++){
+    if(nums[i]!=nums[i+1]){
+        nums[k]=nums[i]
+        k++
+    }
 }
-return s
+return nums.slice(0,k)
 }
 
-let res = reverseString(["n","e","e","t"])
+let res = removeDuplicates([2,10,10,30,30,30])
 console.log(res);

@@ -427,11 +427,72 @@
 // const arr =  [23,4,5,7,88]
 // console.log(arr);
 
-document.getElementById("outer").addEventListener("click", () => {
-  console.log("outer");
-});
-document.getElementById("inner").addEventListener("click", () => {
-  console.log("inner");
-});
+// document.getElementById("outer").addEventListener("click", () => {
+//   console.log("outer");
+// });
+// document.getElementById("inner").addEventListener("click", () => {
+//   console.log("inner");
+// });
 
+const events = [
+  {
+    type: "BADGE_SUCCESS",
+    timestamp: "2026-12-03T22:15:00.000Z",
+    zone: "Main Gate",
+    location: { lat: 12.9715, lng: 77.5910 }
+  },
+  {
+    type: "BADGE_SUCCESS",
+    timestamp: "2026-12-03T23:00:00.000Z",
+    zone: "Warehouse",
+    location: { lat: 12.9700, lng: 77.5890 }
+  },
+  {
+    type: "FENCE_ALERT",
+    timestamp: "2026-12-04T01:30:00.000Z",
+    zone: "North Fence",
+    location: { lat: 12.9788, lng: 77.5938 }
+  },
+  {
+    type: "TRESSPASSING",
+    timestamp: "2026-12-04T01:45:00.000Z",
+    zone: "North Fence",
+    location: { lat: 12.9789, lng: 77.5939 }
+  },
+  {
+    type: "BADGE_FAIL",
+    timestamp: "2026-12-04T02:10:00.000Z",
+    zone: "Server Room",
+    location: { lat: 12.9728, lng: 77.5990 }
+  },
+  {
+    type: "BADGE_FAIL",
+    timestamp: "2026-12-04T02:11:00.000Z",
+    zone: "Server Room",
+    location: { lat: 12.9728, lng: 77.5990 }
+  },
+  {
+    type: "BADGE_FAIL",
+    timestamp: "2026-12-04T02:12:00.000Z",
+    zone: "Server Room",
+    location: { lat: 12.9728, lng: 77.5990 }
+  },
+  {
+    type: "BADGE_SUCCESS",
+    timestamp: "2026-12-04T02:15:00.000Z",
+    zone: "Server Room",
+    location: { lat: 12.9728, lng: 77.5990 }
+  }
+];
+
+function  checkRepeatedEvents(events){
+    const count = {};
+    events.forEach((e) => {
+      count[e.type] = (count[e.type] || 0) + 1;
+    });
+    return count;
+}
+
+let result = checkRepeatedEvents(events)
+console.log(result);
 
